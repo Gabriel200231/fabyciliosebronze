@@ -17,13 +17,24 @@
             <ul class="nav-menu">
                 <li><a href="#home">Início</a></li>
                 <li><a href="#services">Serviços</a></li>
-                <li><a href="#course">Curso</a></li>
-                <li><a href="#contact">Contato</a></li>
+                <li><a href="#course">Flash Lash</a></li>
+                <li><a href="#courses">Cursos</a></li>
+                <li><a href="#location">Localização</a></li>
             </ul>
+            <div class="nav-social">
+                <a href="https://instagram.com/fabiana_cilios" target="_blank" class="social-btn instagram-btn" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
             <div class="hamburger">
                 <span></span>
                 <span></span>
                 <span></span>
+            </div>
+            <div class="mobile-social-icons">
+                <a href="https://instagram.com/fabiana_cilios" target="_blank" class="mobile-social-icon instagram-mobile" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
             </div>
         </nav>
     </header>
@@ -46,6 +57,7 @@
         </div>
     </section>
 
+
     <!-- Services Section -->
     <section id="services" class="services">
         <div class="container">
@@ -67,11 +79,19 @@
                             <li>Volume clássico</li>
                             <li>Manutenção especializada</li>
                         </ul>
+                        <div class="service-packages">
+                            <h4>Pacotes</h4>
+                            <p>Tendências e Cuidados</p>
+                            <button class="service-btn" onclick="downloadPDF('cilios')">
+                                <i class="fas fa-eye"></i>
+                                Ver
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <div class="service-slide">
                     <div class="service-image">
-                        <video class="demo-video" autoplay muted loop>
+                        <video class="demo-video" autoplay muted loop playsinline preload="auto">
                             <source src="bronze-video.mp4" type="video/mp4">
                             Seu navegador não suporta o elemento de vídeo.
                         </video>
@@ -85,6 +105,14 @@
                             <li>Contorno e iluminação</li>
                             <li>Bronze para eventos</li>
                         </ul>
+                        <div class="service-packages">
+                            <h4>Pacotes</h4>
+                            <p>Tendências e Cuidados</p>
+                            <button class="service-btn" onclick="downloadPDF('bronze')">
+                                <i class="fas fa-eye"></i>
+                                Ver
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <div class="service-slide">
@@ -227,6 +255,66 @@
         </div>
     </section>
 
+    <!-- Courses Section -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Cursos</h2>
+                <p>Transforme sua carreira com nossos cursos especializados</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="bronze-video.mp4" alt="Curso Presencial de Bronze" class="course-img">
+                        <div class="course-overlay">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Curso Presencial de Bronze</h3>
+                        <p>Aprenda técnicas profissionais de bronze artístico em ambiente presencial com instrução personalizada e prática supervisionada.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> Aulas presenciais</li>
+                            <li><i class="fas fa-check"></i> Materiais inclusos</li>
+                            <li><i class="fas fa-check"></i> Certificação</li>
+                            <li><i class="fas fa-check"></i> Suporte contínuo</li>
+                        </ul>
+                        <button class="course-btn" onclick="enrollCourse('bronze-presencial')">
+                            <i class="fas fa-user-plus"></i>
+                            Inscrever-se
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">
+                        <div class="course-img-placeholder">
+                            <i class="fas fa-image"></i>
+                            <p>Imagem será adicionada em breve</p>
+                        </div>
+                        <div class="course-overlay">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Curso Online de Cílios</h3>
+                        <p>Domine as técnicas de extensão de cílios através de aulas online interativas com acesso vitalício ao conteúdo.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> Aulas online</li>
+                            <li><i class="fas fa-check"></i> Acesso vitalício</li>
+                            <li><i class="fas fa-check"></i> Certificação digital</li>
+                            <li><i class="fas fa-check"></i> Comunidade exclusiva</li>
+                        </ul>
+                        <button class="course-btn" onclick="enrollCourse('cilios-online')">
+                            <i class="fas fa-play-circle"></i>
+                            Começar Agora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Testimonials Section -->
     <section class="testimonials">
         <div class="container">
@@ -281,97 +369,46 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <!-- Location Section -->
+    <section id="location" class="location">
         <div class="container">
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h2>Entre em Contato</h2>
-                    <p>Pronta para transformar sua carreira? Entre em contato conosco!</p>
-                    <div class="contact-items">
-                        <div class="contact-item">
+            <div class="section-header">
+                <h2>Nossa Localização</h2>
+                <p>Venha nos conhecer pessoalmente</p>
+            </div>
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>Faby Cílios e Bronze</h3>
+                    <div class="location-details">
+                        <div class="location-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Endereço</h4>
+                                <p>Rua das Flores, 123<br>Centro - São Paulo/SP<br>CEP: 01234-567</p>
+                            </div>
+                        </div>
+                        <div class="location-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>Horário de Funcionamento</h4>
+                                <p>Segunda a Sexta: 9h às 18h<br>Sábado: 9h às 15h<br>Domingo: Fechado</p>
+                            </div>
+                        </div>
+                        <div class="location-item">
                             <i class="fas fa-phone"></i>
                             <div>
-                                <h4>Telefone</h4>
-                                <p>(11) 99999-9999</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fab fa-whatsapp"></i>
-                            <div>
-                                <h4>WhatsApp</h4>
-                                <p>(11) 99999-9999</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <h4>Email</h4>
-                                <p>contato@fabiana.com</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fab fa-instagram"></i>
-                            <div>
-                                <h4>Instagram</h4>
-                                <p>@fabiana_cilios</p>
+                                <h4>Contato</h4>
+                                <p>(11) 99999-9999<br>contato@fabiana.com</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="contact-form">
-                    <form>
-                        <div class="form-group">
-                            <input type="text" placeholder="Seu Nome" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Seu Email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="tel" placeholder="Seu Telefone" required>
-                        </div>
-                        <div class="form-group">
-                            <textarea placeholder="Sua Mensagem" rows="5" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
-                    </form>
+                <div class="location-map">
+                    <!-- Mapa será adicionado manualmente aqui -->
                 </div>
             </div>
         </div>
     </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <h3>Faby cilios e bronze</h3>
-                    <p>Especialista em Cílios e Bronze</p>
-                </div>
-                <div class="footer-links">
-                    <h4>Links Rápidos</h4>
-                    <ul>
-                        <li><a href="#home">Início</a></li>
-                        <li><a href="#services">Serviços</a></li>
-                        <li><a href="#course">Curso</a></li>
-                        <li><a href="#contact">Contato</a></li>
-                    </ul>
-                </div>
-                <div class="footer-social">
-                    <h4>Redes Sociais</h4>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Fabiana. Todos os direitos reservados.</p>
-            </div>
-        </div>
-    </footer>
 
     <script src="script.js"></script>
 </body>

@@ -7,6 +7,27 @@ hamburger.addEventListener('click', () => {
     navMenu.classList.toggle('active');
 });
 
+// Mobile Social Icons Scroll Control
+const mobileSocialIcons = document.querySelector('.mobile-social-icons');
+let lastScrollTop = 0;
+
+window.addEventListener('scroll', () => {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    // Only apply on mobile (screen width <= 768px)
+    if (window.innerWidth <= 768) {
+        if (scrollTop > 100) {
+            // Scrolling down - hide icons
+            mobileSocialIcons.classList.add('hidden');
+        } else {
+            // Near top - show icons
+            mobileSocialIcons.classList.remove('hidden');
+        }
+    }
+    
+    lastScrollTop = scrollTop;
+});
+
 // Close mobile menu when clicking on a link
 document.querySelectorAll('.nav-menu a').forEach(link => {
     link.addEventListener('click', () => {
@@ -345,28 +366,52 @@ scrollToTopBtn.style.cssText = `
 
 document.body.appendChild(scrollToTopBtn);
 
-// Add scroll-to-bottom functionality
-const scrollToBottomBtn = document.createElement('button');
-scrollToBottomBtn.innerHTML = '<i class="fas fa-arrow-down"></i>';
+// Add WhatsApp button functionality
+const scrollToBottomBtn = document.createElement('a');
+scrollToBottomBtn.innerHTML = '<i class="fab fa-whatsapp"></i>';
 scrollToBottomBtn.className = 'scroll-to-bottom';
+scrollToBottomBtn.href = 'https://wa.me/5511999999999';
+scrollToBottomBtn.target = '_blank';
 scrollToBottomBtn.style.cssText = `
     position: fixed;
     bottom: 80px;
     right: 20px;
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, #e91e63, #d4af37);
+    background: #25d366;
     color: white;
     border: none;
     border-radius: 50%;
     cursor: pointer;
     font-size: 1.2rem;
-    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
     transition: all 0.3s ease;
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    animation: bounce 2s infinite;
 `;
+
+// Add bounce animation
+const bounceStyle = document.createElement('style');
+bounceStyle.textContent = `
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {
+            transform: translateY(0);
+        }
+        40% {
+            transform: translateY(-10px);
+        }
+        60% {
+            transform: translateY(-5px);
+        }
+    }
+`;
+document.head.appendChild(bounceStyle);
 
 document.body.appendChild(scrollToBottomBtn);
 
@@ -384,14 +429,9 @@ window.addEventListener('scroll', () => {
         scrollToTopBtn.style.visibility = 'hidden';
     }
     
-    // Show/hide scroll to bottom button (quando estiver no topo)
-    if (scrollY < 300) {
-        scrollToBottomBtn.style.opacity = '1';
-        scrollToBottomBtn.style.visibility = 'visible';
-    } else {
-        scrollToBottomBtn.style.opacity = '0';
-        scrollToBottomBtn.style.visibility = 'hidden';
-    }
+    // Show WhatsApp button always
+    scrollToBottomBtn.style.opacity = '1';
+    scrollToBottomBtn.style.visibility = 'visible';
 });
 
 // Scroll to top functionality
@@ -402,13 +442,7 @@ scrollToTopBtn.addEventListener('click', () => {
     });
 });
 
-// Scroll to bottom functionality
-scrollToBottomBtn.addEventListener('click', () => {
-    window.scrollTo({
-        top: document.documentElement.scrollHeight,
-        behavior: 'smooth'
-    });
-});
+// WhatsApp button functionality - no scroll needed, just link
 
 // Add hover effect to scroll to top button
 scrollToTopBtn.addEventListener('mouseenter', () => {
@@ -421,15 +455,17 @@ scrollToTopBtn.addEventListener('mouseleave', () => {
     scrollToTopBtn.style.boxShadow = '0 4px 15px rgba(233, 30, 99, 0.3)';
 });
 
-// Add hover effect to scroll to bottom button
+// Add hover effect to WhatsApp button
 scrollToBottomBtn.addEventListener('mouseenter', () => {
     scrollToBottomBtn.style.transform = 'scale(1.1)';
-    scrollToBottomBtn.style.boxShadow = '0 6px 20px rgba(233, 30, 99, 0.4)';
+    scrollToBottomBtn.style.boxShadow = '0 6px 20px rgba(37, 211, 102, 0.4)';
+    scrollToBottomBtn.style.background = '#128c7e';
 });
 
 scrollToBottomBtn.addEventListener('mouseleave', () => {
     scrollToBottomBtn.style.transform = 'scale(1)';
-    scrollToBottomBtn.style.boxShadow = '0 4px 15px rgba(233, 30, 99, 0.3)';
+    scrollToBottomBtn.style.boxShadow = '0 4px 15px rgba(37, 211, 102, 0.3)';
+    scrollToBottomBtn.style.background = '#25d366';
 });
 
 
@@ -439,6 +475,11 @@ function addDynamicBackgrounds() {
     const sections = document.querySelectorAll('section');
     
     sections.forEach((section, index) => {
+        // Skip the services and course sections to keep their original backgrounds
+        if (section.classList.contains('services') || section.classList.contains('course')) {
+            return;
+        }
+        
         const colors = [
             'linear-gradient(135deg, #fce4ec, #f8bbd9, #e1bee7)',
             'linear-gradient(135deg, #e1bee7, #f8bbd9, #f4d03f)',
@@ -665,5 +706,230 @@ document.addEventListener('DOMContentLoaded', () => {
     const arrows = document.querySelectorAll('.arrow-btn');
     console.log('Found arrows:', arrows.length);
 });
+
+// PDF Viewer Function
+function downloadPDF(type) {
+    console.log('Visualizando PDF do tipo:', type);
+    
+    // PDF original baseado no tipo
+    const pdfContent = type === 'cilios' ? {
+        title: 'PDF Cílios - Tendências e Cuidados',
+        file: 'Pdf Cilios.pdf'
+    } : {
+        title: 'PDF Bronze - Tendências e Cuidados',
+        file: 'Pdf Bronze.pdf'
+    };
+    
+    // Criar modal para visualizar PDF
+    const modal = document.createElement('div');
+    modal.className = 'pdf-modal';
+    modal.innerHTML = `
+        <div class="pdf-modal-content">
+            <div class="pdf-modal-header">
+                <h3>${pdfContent.title}</h3>
+                <button class="pdf-close-btn" onclick="closePDFModal()">&times;</button>
+            </div>
+            <div class="pdf-modal-body">
+                <iframe src="./${pdfContent.file}" 
+                        width="100%" 
+                        height="600px" 
+                        frameborder="0"
+                        style="border-radius: 0 0 10px 10px;">
+                </iframe>
+            </div>
+        </div>
+    `;
+    
+    // Adicionar estilos do modal
+    const modalStyles = document.createElement('style');
+    modalStyles.textContent = `
+        .pdf-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .pdf-modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .pdf-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #e91e63, #d4af37);
+            color: white;
+        }
+        
+        .pdf-modal-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+        
+        .pdf-close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pdf-close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+        
+        .pdf-modal-body {
+            padding: 0;
+            max-height: 80vh;
+            overflow: hidden;
+        }
+        
+        .pdf-modal-body iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .pdf-modal {
+                padding: 10px;
+            }
+            
+            .pdf-modal-content {
+                width: 95%;
+                max-height: 95vh;
+            }
+            
+            .pdf-modal-body iframe {
+                height: 500px;
+            }
+        }
+    `;
+    
+    document.head.appendChild(modalStyles);
+    document.body.appendChild(modal);
+    
+    // Fechar modal ao clicar fora
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closePDFModal();
+        }
+    });
+}
+
+// Função para fechar o modal
+function closePDFModal() {
+    const modal = document.querySelector('.pdf-modal');
+    if (modal) {
+        modal.remove();
+    }
+}
+
+// Garantir reprodução suave do vídeo de bronze (Desktop e Mobile)
+document.addEventListener('DOMContentLoaded', () => {
+    const bronzeVideo = document.querySelector('.demo-video');
+    if (bronzeVideo) {
+        // Configurar vídeo para reprodução suave SEM SOM
+        bronzeVideo.muted = true;
+        bronzeVideo.volume = 0;
+        
+        bronzeVideo.addEventListener('loadstart', () => {
+            bronzeVideo.muted = true;
+            bronzeVideo.volume = 0;
+            bronzeVideo.play();
+        });
+        
+        // Garantir que o vídeo continue rodando SEM SOM
+        bronzeVideo.addEventListener('pause', () => {
+            bronzeVideo.muted = true;
+            bronzeVideo.volume = 0;
+            bronzeVideo.play();
+        });
+        
+        // Otimizar para desktop e mobile SEM SOM
+        bronzeVideo.addEventListener('canplay', () => {
+            bronzeVideo.muted = true;
+            bronzeVideo.volume = 0;
+            bronzeVideo.play();
+        });
+        
+        // Otimizar para desktop - melhor qualidade SEM SOM
+        bronzeVideo.addEventListener('loadeddata', () => {
+            bronzeVideo.muted = true;
+            bronzeVideo.volume = 0;
+            bronzeVideo.play();
+        });
+        
+        // Detectar se é desktop ou mobile
+        const isDesktop = window.innerWidth > 768;
+        
+        if (isDesktop) {
+            // Otimizações específicas para desktop
+            bronzeVideo.style.imageRendering = 'crisp-edges';
+            bronzeVideo.style.imageRendering = '-webkit-optimize-contrast';
+            
+            // Verificação mais frequente no desktop SEM SOM
+            setInterval(() => {
+                bronzeVideo.muted = true;
+                bronzeVideo.volume = 0;
+                if (bronzeVideo.paused) {
+                    bronzeVideo.play();
+                }
+            }, 500);
+        } else {
+            // Verificação padrão para mobile SEM SOM
+            setInterval(() => {
+                bronzeVideo.muted = true;
+                bronzeVideo.volume = 0;
+                if (bronzeVideo.paused) {
+                    bronzeVideo.play();
+                }
+            }, 1000);
+        }
+        
+        // Garantir reprodução contínua em ambos
+        bronzeVideo.addEventListener('ended', () => {
+            bronzeVideo.currentTime = 0;
+            bronzeVideo.play();
+        });
+        
+        // Otimizar performance
+        bronzeVideo.addEventListener('waiting', () => {
+            bronzeVideo.play();
+        });
+    }
+});
+
+// Course enrollment function
+function enrollCourse(courseType) {
+    if (courseType === 'bronze-presencial') {
+        alert('Inscrição no Curso Presencial de Bronze!\n\nEm breve você receberá mais informações sobre o curso.');
+    } else if (courseType === 'cilios-online') {
+        alert('Inscrição no Curso Online de Cílios!\n\nAcesso ao curso será liberado em breve.');
+    }
+}
 
 console.log('Site carregado com sucesso! 🎉✨');
