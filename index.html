@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faby cilios e bronze - Especialista em Cílios e Bronze</title>
+    <link rel="stylesheet" href="styles.css?v=18">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#course">Flash Lash</a></li>
+                <li><a href="#courses">Cursos</a></li>
+                <li><a href="#location">Localização</a></li>
+            </ul>
+            <div class="nav-social">
+                <a href="https://www.instagram.com/faby_cilios_bronze/" target="_blank" class="social-btn instagram-btn" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/5511995432478" target="_blank" class="social-btn" title="WhatsApp" style="color: #25d366; margin-left: 10px;">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="mobile-social-icons">
+                <a href="https://www.instagram.com/faby_cilios_bronze/" target="_blank" class="mobile-social-icon instagram-mobile" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/5511995432478" target="_blank" class="mobile-social-icon" title="WhatsApp" style="color: #25d366;">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1><span class="highlight">Faby</span></h1>
+                <h2>Cílios e Bronze</h2>
+                <p>Especialista em técnicas avançadas de cílios e bronze, com mais de 200 alunas formadas em nosso curso exclusivo.</p>
+                <div class="hero-buttons">
+                    <a href="#course" class="btn btn-primary">Conheça o Curso</a>
+                    <a href="#services" class="btn btn-secondary">Nossos Serviços</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="fabiana.jpg" alt="Faby cilios e bronze - Especialista em Cílios e Bronze" class="professional-photo">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Serviços</h2>
+                <p>Especialidades em cílios e bronze com técnicas profissionais</p>
+            </div>
+            <div class="services-slider">
+                <div class="service-slide active">
+                        <div class="service-image">
+                            <img src="cilios-2-foto.png" alt="Demonstração de Cílios" class="demo-image">
+                        </div>
+                    <div class="service-content">
+                        <h3>Cílios Profissionais</h3>
+                        <p>Técnicas avançadas para cílios naturais e duradouros, com materiais de alta qualidade.</p>
+                        <ul>
+                            <li>Volume russo</li>
+                            <li>Volume brasileiro</li>
+                            <li>Volume clássico</li>
+                            <li>Manutenção especializada</li>
+                        </ul>
+                        <div class="service-packages">
+                            <h4>Pacotes</h4>
+                            <p>Tendências e Cuidados</p>
+                            <button class="service-btn" onclick="downloadPDF('cilios')">
+                                <i class="fas fa-eye"></i>
+                                Ver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-slide">
+                    <div class="service-image">
+                        <video class="demo-video" autoplay muted loop playsinline preload="auto">
+                            <source src="bronze-video.mp4" type="video/mp4">
+                            Seu navegador não suporta o elemento de vídeo.
+                        </video>
+                    </div>
+                    <div class="service-content">
+                        <h3>Bronze Artístico</h3>
+                        <p>Bronze personalizado para realçar sua beleza natural com técnicas profissionais.</p>
+                        <ul>
+                            <li>Bronze facial</li>
+                            <li>Bronze corporal</li>
+                            <li>Contorno e iluminação</li>
+                            <li>Bronze para eventos</li>
+                        </ul>
+                        <div class="service-packages">
+                            <h4>Pacotes</h4>
+                            <p>Tendências e Cuidados</p>
+                            <button class="service-btn" onclick="downloadPDF('bronze')">
+                                <i class="fas fa-eye"></i>
+                                Ver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="cilios foto.jpg" alt="Demonstração Curso" class="demo-image">
+                    </div>
+                    <div class="service-content">
+                        <h3>Curso Completo</h3>
+                        <p>Aprenda todas as técnicas profissionais com mais de 200 alunas já formadas.</p>
+                        <ul>
+                            <li>Módulos teóricos</li>
+                            <li>Prática supervisionada</li>
+                            <li>Certificação profissional</li>
+                            <li>Suporte contínuo</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="slider-navigation">
+                    <button class="slider-btn prev-btn" onclick="previousService()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-btn next-btn" onclick="nextService()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Section -->
+    <section id="course" class="course">
+        <div class="container">
+            <div class="course-content">
+                <div class="course-text">
+                    <h3 class="course-online-label">Curso Online</h3>
+                    <h2 class="course-title-gradient">Flash Lash – A Técnica de Cílios em 1 Hora!</h2>
+                    <p class="course-subtitle course-subtitle-large">Mais de 200 alunas já transformaram suas carreiras conosco!</p>
+                    
+                    <div class="course-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Técnicas Profissionais</h4>
+                                <p class="feature-text-special">Aprenda as melhores técnicas do mercado com materiais de alta qualidade</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>Mais de 200 Alunas</h4>
+                                <p class="feature-text-special">Junte-se a centenas de profissionais que já transformaram suas carreiras</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-certificate"></i>
+                            <div>
+                                <h4>Certificação Profissional</h4>
+                                <p class="feature-text-special">Receba seu certificado reconhecido no mercado de beleza</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>Suporte Contínuo</h4>
+                                <p class="feature-text-special">Tenha acesso ao suporte mesmo após a conclusão do curso</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-flash-lash" onclick="toggleFlashLashInfo()">
+                        + Sobre Flash Lash
+                    </button>
+                </div>
+                
+                <div class="course-video">
+                    <h3 class="video-title">Depoimento</h3>
+                    <div class="video-container">
+                        <video controls poster="fabiana-2.jpg" class="depoimento-video">
+                            <source src="depoimento-faby.mp4" type="video/mp4">
+                            Seu navegador não suporta o elemento de vídeo.
+                        </video>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flash Lash Info Expandida -->
+            <div id="flash-lash-info" class="flash-lash-info" style="display: none;">
+                <div class="flash-lash-content">
+                    <h3>Flash Lash – A Revolução no Alongamento de Cílios</h3>
+                    
+                    <p>Descubra o método que transforma a aplicação de cílios em uma experiência rápida, prática e duradoura. Com o Flash Lash, você aprende a aplicar cílios com apenas uma pinça, em até 1 hora, garantindo resultados profissionais e consistentes.</p>
+                    
+                    <p>Essa técnica foi desenvolvida para profissionais que buscam agilidade no atendimento, qualidade superior e destaque no mercado da beleza.</p>
+                    
+                    <h4>O que torna o Flash Lash único</h4>
+                    <ul>
+                        <li><strong>Aplicação rápida e eficiente:</strong> complete o alongamento de cílios em apenas 1 hora, otimizando seu tempo e aumentando a capacidade de atendimento.</li>
+                        <li><strong>Durabilidade de até 20 dias:</strong> ofereça cílios impecáveis que encantam suas clientes e as mantêm fiéis ao seu trabalho.</li>
+                        <li><strong>Mais clientes e faturamento:</strong> atendimento ágil permite atender mais pessoas por dia, gerando aumento real no seu lucro.</li>
+                        <li><strong>Técnica exclusiva e prática:</strong> método inovador usando apenas uma pinça, que simplifica o processo sem perder o acabamento profissional.</li>
+                        <li><strong>Fidelização garantida:</strong> resultados consistentes e duradouros fazem suas clientes voltarem regularmente, fortalecendo sua reputação.</li>
+                    </ul>
+                    
+                    <h4>Por que fazer o curso Flash Lash</h4>
+                    <p>O curso é ideal para quem deseja crescer rapidamente na área de cílios e se destacar no mercado:</p>
+                    <ul>
+                        <li>Aprenda uma técnica rápida e de alta qualidade, sem comprometer o resultado final.</li>
+                        <li>Domine uma metodologia moderna e exclusiva, que aumenta seu reconhecimento profissional.</li>
+                        <li>Transforme produtividade em mais faturamento, atendendo mais clientes com o mesmo tempo.</li>
+                        <li>Fidelize suas clientes oferecendo resultados que duram de verdade.</li>
+                        <li>Evolua profissionalmente com um método inovador, lucrativo e acessível.</li>
+                    </ul>
+                    
+                    <h4>Como o curso funciona</h4>
+                    <p>Durante o treinamento, você aprenderá:</p>
+                    <ul>
+                        <li><strong>Aplicação rápida em 1 hora:</strong> técnicas passo a passo para aplicar cílios com eficiência e acabamento impecável.</li>
+                        <li><strong>Segredo da durabilidade:</strong> descubra como garantir que os cílios fiquem perfeitos por até 20 dias.</li>
+                        <li><strong>Cuidados pós-aplicação e fidelização:</strong> oriente suas clientes para manter o resultado lindo e fazê-las voltar sempre.</li>
+                    </ul>
+                    
+                    <h4>Sobre a criadora do método</h4>
+                    <p><strong>Faby Cílios</strong><br>
+                    Especialista em extensão de cílios desde 2017, Faby desenvolveu o Flash Lash para transformar a carreira de profissionais da beleza. Seu objetivo é mostrar que é possível aplicar cílios em 1 hora, com resultado impecável e clientes encantadas.</p>
+                    
+                    <h4>Garanta sua vaga e transforme sua carreira</h4>
+                    <p>Comece hoje mesmo e leve seu trabalho a outro nível.<br>
+                    Aplique cílios em 1 hora, fidelize suas clientes e aumente seus lucros com um método único, moderno e comprovado.</p>
+                </div>
+            </div>
+            
+            <div class="course-cta">
+                <h3>Pronto para Transformar sua Carreira?</h3>
+                <p>Junte-se a centenas de profissionais que já mudaram suas vidas com nosso curso!</p>
+                <button class="btn btn-primary btn-large course-btn-kiwify" onclick="window.open('https://pay.kiwify.com.br/AtBLAVP', '_blank')">
+                    <i class="fas fa-credit-card"></i>
+                    Quero Me Inscrever Agora
+                </button>
+                <p class="cta-note">* Link será direcionado para página de pagamento</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Cursos</h2>
+                <p>Transforme sua carreira com nossos cursos especializados</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image">
+                        <video class="course-img" autoplay muted loop playsinline preload="auto">
+                            <source src="aula-b.mp4" type="video/mp4">
+                            Seu navegador não suporta o elemento de vídeo.
+                        </video>
+                        <div class="course-overlay">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Curso Presencial de Bronze</h3>
+                        <p>Você vai se capacitar com as melhores técnicas de bronzeamento, garantindo resultados de excelência e reconhecimento na área da beleza.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> Bronze a Jeto</li>
+                            <li><i class="fas fa-check"></i> Cuidados antes e depois do bronze</li>
+                            <li><i class="fas fa-check"></i> Protocolos completos de atendimento</li>
+                            <li><i class="fas fa-check"></i> Tudo sobre máquinas de bronzeamento e fornecedores confiáveis</li>
+                        </ul>
+                        <div class="course-buttons-container">
+                            <button class="course-btn" onclick="window.open('https://wa.me/5511995432478?text=Olá! Gostaria de me inscrever no Curso Presencial de Bronze. Podem me enviar mais informações?', '_blank')">
+                                <i class="fas fa-user-plus"></i>
+                                Inscrever-se
+                            </button>
+                            <button class="course-btn course-btn-secondary" onclick="showCourseDetails('bronze-presencial')">
+                                <i class="fas fa-info-circle"></i>
+                                Saiba Mais
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="certificado cilios.png" alt="Certificado Curso de Cílios" class="course-img">
+                        <div class="course-overlay">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <h3>Curso Presencial de Cílios</h3>
+                        <p>Domine uma técnica de aplicação de cílios eficiente e precisa, que proporciona resultados profissionais e fideliza clientes pela qualidade.</p>
+                        <ul class="course-features">
+                            <li><i class="fas fa-check"></i> Volume Brasileiro</li>
+                            <li><i class="fas fa-check"></i> Volume Egípcio</li>
+                            <li><i class="fas fa-check"></i> Efeito Fox</li>
+                            <li><i class="fas fa-check"></i> Mega Volume</li>
+                        </ul>
+                        <div class="course-buttons-container">
+                            <button class="course-btn" onclick="window.open('https://wa.me/5511995432478?text=Olá! Gostaria de me inscrever no Curso Presencial de Cílios. Podem me enviar mais informações?', '_blank')">
+                                <i class="fas fa-user-plus"></i>
+                                Inscrever-se
+                            </button>
+                            <button class="course-btn course-btn-secondary" onclick="showCourseDetails('cilios-presencial')">
+                                <i class="fas fa-info-circle"></i>
+                                Saiba Mais
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>O que Nossas Alunas Dizem</h2>
+                <p>Depoimentos reais de profissionais que transformaram suas carreiras</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"Fiquei encantada com o atendimento da Faby! Profissionalismo, carinho e resultados incríveis. Recomendo de olhos fechados!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Maria Silva</h4>
+                            <span>Cliente Satisfeita</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"Aprendi técnicas que nunca imaginei! Agora tenho uma clientela fiel e uma renda muito melhor."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Ana Costa</h4>
+                            <span>Esteticista</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"Fabiana é uma professora excepcional! O curso superou todas as minhas expectativas."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Juliana Santos</h4>
+                            <span>Maquiadora</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossa Localização</h2>
+                <p>Venha nos conhecer pessoalmente</p>
+            </div>
+            <div class="location-content">
+                <div class="location-map">
+                    <iframe 
+                    width="100%"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3667.1006947927117!2d-46.829164224853805!3d-23.2030006790477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cf20a86ce9d8e7%3A0x3173fb6823855620!2sR.%20Jundia%C3%AD%2C%20504%20-%20Jardim%20Paulista%2C%20V%C3%A1rzea%20Paulista%20-%20SP%2C%2013222-030!5e0!3m2!1spt-BR!2sbr!4v1760021670202!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>- Mapa será adicionado manualmente aqui -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Details Modal -->
+    <div id="courseModal" class="course-modal">
+        <div class="course-modal-content">
+            <span class="course-modal-close">&times;</span>
+            <div id="courseModalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
