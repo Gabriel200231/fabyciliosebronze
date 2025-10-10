@@ -673,7 +673,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('Found arrows:', arrows.length);
 });
 
-// PDF Viewer Function
+// PDF Viewer Function - Versão Simples
 function downloadPDF(type) {
     console.log('Visualizando PDF do tipo:', type);
     
@@ -686,124 +686,143 @@ function downloadPDF(type) {
         file: 'Pdf Bronze.pdf'
     };
     
-    // Criar modal para visualizar PDF
-    const modal = document.createElement('div');
-    modal.className = 'pdf-modal';
-    modal.innerHTML = `
-        <div class="pdf-modal-content">
-            <div class="pdf-modal-header">
-                <h3>${pdfContent.title}</h3>
-                <button class="pdf-close-btn" onclick="closePDFModal()">&times;</button>
-            </div>
-            <div class="pdf-modal-body">
-                <iframe src="./${pdfContent.file}" 
-                        width="100%" 
-                        height="600px" 
-                        frameborder="0"
-                        style="border-radius: 0 0 10px 10px;">
-                </iframe>
-            </div>
-        </div>
-    `;
+    // Detectar se é mobile
+    const isMobile = window.innerWidth <= 768;
     
-    // Adicionar estilos do modal
-    const modalStyles = document.createElement('style');
-    modalStyles.textContent = `
-        .pdf-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        
-        .pdf-modal-content {
-            background: white;
-            border-radius: 10px;
-            width: 90%;
-            max-width: 900px;
-            max-height: 90vh;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-        
-        .pdf-modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px;
-            background: linear-gradient(135deg, #e91e63, #d4af37);
-            color: white;
-        }
-        
-        .pdf-modal-header h3 {
-            margin: 0;
-            font-size: 1.2rem;
-        }
-        
-        .pdf-close-btn {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 2rem;
-            cursor: pointer;
-            padding: 0;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .pdf-close-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-        }
-        
-        .pdf-modal-body {
-            padding: 0;
-            max-height: 80vh;
-            overflow: hidden;
-        }
-        
-        .pdf-modal-body iframe {
-            width: 100%;
-            height: 600px;
-            border: none;
-            border-radius: 0 0 10px 10px;
-        }
-        
-        @media (max-width: 768px) {
+    if (isMobile) {
+        // Para mobile, abrir diretamente em nova aba
+        window.open(`./${pdfContent.file}`, '_blank');
+    } else {
+        // Para desktop, mostrar modal com iframe
+        const modal = document.createElement('div');
+        modal.className = 'pdf-modal';
+        modal.innerHTML = `
+            <div class="pdf-modal-content">
+                <div class="pdf-modal-header">
+                    <h3>${pdfContent.title}</h3>
+                    <button class="pdf-close-btn" onclick="closePDFModal()">&times;</button>
+                </div>
+                <div class="pdf-modal-body">
+                    <iframe src="./${pdfContent.file}" 
+                            width="100%" 
+                            height="600px" 
+                            frameborder="0"
+                            style="border-radius: 0 0 10px 10px;">
+                    </iframe>
+                </div>
+            </div>
+        `;
+    
+        // Adicionar estilos do modal
+        const modalStyles = document.createElement('style');
+        modalStyles.textContent = `
             .pdf-modal {
-                padding: 10px;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
             }
             
             .pdf-modal-content {
-                width: 95%;
-                max-height: 95vh;
+                background: white;
+                border-radius: 10px;
+                width: 90%;
+                max-width: 900px;
+                max-height: 90vh;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+            
+            .pdf-modal-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px;
+                background: linear-gradient(135deg, #e91e63, #d4af37);
+                color: white;
+            }
+            
+            .pdf-modal-header h3 {
+                margin: 0;
+                font-size: 1.2rem;
+            }
+            
+            .pdf-close-btn {
+                background: none;
+                border: none;
+                color: white;
+                font-size: 2rem;
+                cursor: pointer;
+                padding: 0;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .pdf-close-btn:hover {
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 50%;
+            }
+            
+            .pdf-modal-body {
+                padding: 0;
+                max-height: 80vh;
+                overflow: hidden;
             }
             
             .pdf-modal-body iframe {
-                height: 500px;
+                width: 100%;
+                height: 600px;
+                border: none;
+                border-radius: 0 0 10px 10px;
             }
-        }
-    `;
-    
-    document.head.appendChild(modalStyles);
-    document.body.appendChild(modal);
-    
-    // Fechar modal ao clicar fora
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            closePDFModal();
-        }
-    });
+            
+            @media (max-width: 768px) {
+                .pdf-modal {
+                    padding: 10px;
+                }
+                
+                .pdf-modal-content {
+                    width: 95%;
+                    max-height: 95vh;
+                }
+                
+                .pdf-modal-body iframe {
+                    height: 500px;
+                }
+            }
+        `;
+        
+        document.head.appendChild(modalStyles);
+        document.body.appendChild(modal);
+        
+        // Fechar modal ao clicar fora
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closePDFModal();
+            }
+        });
+    }
+}
+
+// Função para baixar PDF
+function downloadPDFFile(filename) {
+    const link = document.createElement('a');
+    link.href = `./${filename}`;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    closePDFModal();
 }
 
 // Função para fechar o modal
@@ -918,7 +937,7 @@ function showCourseDetails(courseType) {
                 <li>✔ Misturinhas e proporções para um bronze uniforme e bonito</li>
                 <li>✔ Banho de Lua</li>
                 <li>✔ Bronze Duplo</li>
-                <li>✔ Bronze a Jeto</li>
+                <li>✔ Bronze a Jato</li>
                 <li>✔ Cuidados antes e depois do bronze</li>
                 <li>✔ Protocolos completos de atendimento</li>
                 <li>✔ Tudo sobre máquinas de bronzeamento e fornecedores confiáveis</li>
@@ -936,7 +955,7 @@ function showCourseDetails(courseType) {
             <ul>
                 <li>💧 Aprenda todos os protocolos de atendimento</li>
                 <li>🌞 Faça as misturinhas certas para um bronze perfeito</li>
-                <li>💫 Aprenda Banho de Lua, Bronze Duplo e Bronze a Jeto</li>
+                <li>💫 Aprenda Banho de Lua, Bronze Duplo e Bronze a Jato</li>
                 <li>⚙ Entenda tudo sobre as máquinas de bronze e os melhores fornecedores</li>
                 <li>🎓 Encerramento com entrega do certificado</li>
             </ul>
