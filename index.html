@@ -6,6 +6,7 @@
     <title>Faby cilios e bronze - Especialista em Cílios e Bronze</title>
     <link rel="stylesheet" href="styles.css?v=18">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -16,6 +17,7 @@
             </div>
             <ul class="nav-menu">
                 <li><a href="#home">Início</a></li>
+                <li><a href="#promocao">Promoção</a></li>
                 <li><a href="#services">Serviços</a></li>
                 <li><a href="#course">Flash Lash</a></li>
                 <li><a href="#courses">Cursos</a></li>
@@ -63,6 +65,81 @@
         </div>
     </section>
 
+    <!-- Promoção Section -->
+    <section id="promocao" class="promocao">
+        <div class="container">
+            <div class="promocao-header">
+                <h2 class="promocao-title">🔥 PROMOÇÃO 🔥</h2>
+                <div class="promocao-subtitle">Oferta Especial por Tempo Limitado</div>
+            </div>
+            
+            <div class="promocao-content">
+                <div class="promocao-video">
+                    <video class="promocao-video-player" autoplay muted loop playsinline preload="auto">
+                        <source src="espaço salao.mp4" type="video/mp4">
+                        Seu navegador não suporta o elemento de vídeo.
+                    </video>
+                    <div class="video-controls">
+                        <button class="volume-btn" onclick="toggleVolume()">
+                            <i class="fas fa-volume-mute"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="promocao-images">
+                    <img src="imagem bronze 3.jpg" alt="Bronze Promocional 1" class="promo-img">
+                    <img src="imagem bronze 2.jpg" alt="Bronze Promocional 2" class="promo-img">
+                    <img src="imagem bronze.jpg" alt="Bronze Promocional 3" class="promo-img">
+                </div>
+                
+                <div class="promocao-info">
+                    <div class="promocao-text">
+                        <h3 class="valores-title">Valores</h3>
+                        <div class="procedimento-section">
+                            <h4 class="procedimento-title">Procedimento</h4>
+                        </div>
+                        <div class="promocao-prices">
+                            <div class="price-item">
+                                <span class="price-label">Bronze na Máquina</span>
+                                <span class="price-description">Sessão de até 1 hora na máquina, tempo ajustado conforme a melanina de cada cliente. Inclui montagem de biquíni e ativadores.</span>
+                                <span class="price-new">R$ 65,00</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Banho de Lua + Bronze (Combo)</span>
+                                <span class="price-description">Combo com banho de lua completo + sessão de bronze na máquina. Pele iluminada e bronzeada no mesmo dia!</span>
+                                <span class="price-new">R$ 99,99</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Banho de Lua (Somente)</span>
+                                <span class="price-description">Clareamento dos pelos e hidratação da pele, deixando um brilho natural.</span>
+                                <span class="price-new">R$ 50,00</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Bronze a Jato</span>
+                                <span class="price-description">Bronze rápido e prático com jato, proporcionando marquinhas perfeitas e tom uniforme.</span>
+                                <span class="price-new">R$ 65,00</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Bronze Duplo (Combo)</span>
+                                <span class="price-description">Combinação de bronze na máquina + bronze a jato. Resultado equivalente a 3 sessões em uma só!</span>
+                                <span class="price-new">R$ 99,99</span>
+                            </div>
+                        </div>
+                        
+                        <div class="promocao-cta">
+                            <button class="btn-promocao" onclick="window.open('https://wa.me/5511995432478?text=Olá! Gostaria de agendar um horário para aproveitar a promoção!', '_blank')">
+                                <i class="fas fa-calendar-check"></i>
+                                Agendar Agora
+                            </button>
+                            <div class="promocao-timer">
+                                <span class="timer-text">Oferta válida por tempo limitado!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Services Section -->
     <section id="services" class="services">
@@ -338,7 +415,7 @@
     <section class="testimonials">
         <div class="container">
             <div class="section-header">
-                <h2>O que Nossas Alunas Dizem</h2>
+                <h2>Depoimentos</h2>
                 <p>Depoimentos reais de profissionais que transformaram suas carreiras</p>
             </div>
             <div class="testimonials-grid">
@@ -393,7 +470,7 @@
         <div class="container">
             <div class="section-header">
                 <h2>Nossa Localização</h2>
-                <p>Venha nos conhecer pessoalmente</p>
+                <p style="color: white;">Venha nos conhecer pessoalmente</p>
             </div>
             <div class="location-content">
                 <div class="location-map">

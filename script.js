@@ -1050,4 +1050,21 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
+// Volume control for promo video
+function toggleVolume() {
+    const video = document.querySelector('.promocao-video-player');
+    const volumeBtn = document.querySelector('.volume-btn');
+    const volumeIcon = volumeBtn.querySelector('i');
+    
+    if (video.muted) {
+        video.muted = false;
+        volumeBtn.classList.add('volume-on');
+        volumeIcon.className = 'fas fa-volume-up';
+    } else {
+        video.muted = true;
+        volumeBtn.classList.remove('volume-on');
+        volumeIcon.className = 'fas fa-volume-mute';
+    }
+}
+
 console.log('Site carregado com sucesso! 🎉✨');
